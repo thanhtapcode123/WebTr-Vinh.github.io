@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<style> 
+    body{
+  font-family: Arial;
+  background: url("assets/images/background.webp") no-repeat center center fixed !important;
+  background-size: cover !important;
+}
+
+.card-container{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:50px;
+  flex-wrap:wrap;
+}
+
+.card{
+  width:350px;              /* chỉnh nhỏ lại vừa đẹp */
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  cursor:pointer;
+  transition:.3s;
+  border:2px solid transparent;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  border:2px solid red;     /* viền đỏ khi hover */
+}
+.card img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+}
+
+.card h4{
+  text-align:center;
+  padding:15px;
+  margin:0;
+  background:#fff;
+  border-top:1px solid #eee;
+  font-weight:600;
+}
+
+.red-bar{
+  width:60px;
+  height:5px;
+  background:red;
+  margin:10px auto 20px;
+  border-radius:10px;
+}
+
+/* MODAL */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content{
+  background:#fff;
+  width:95%;
+  max-width:1300px;   /* tăng khung */
+  height:85vh;        /* cao hơn */
+  display:flex;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.slider{
+  width:50%;
+    height:100%;
+  position:relative;
+  overflow:hidden;
+}
+
+.slides{
+  display:flex;
+  transition:.5s;
+  height:100%;
+}
+
+.slides img{
+  width:100%;
+  flex-shrink:0;
+  height:100%;
+  object-fit:cover;
+}
+
+.prev, .next{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:#0008;
+  color:#fff;
+  border:none;
+  font-size:24px;
+  padding:10px;
+  cursor:pointer;
+  z-index: 10;  /* 👈 THÊM DÒNG NÀY - đảm bảo nút nổi trên ảnh */
+}
+.prev{ left:10px }
+.next{ right:10px }
+
+.content{
+  width:50%;
+  padding:40px;
+  overflow-y:auto;
+}
+
+.content button{
+  margin-top:20px;
+  padding:10px 20px;
+  background:red;
+  border:none;
+  color:#fff;
+  cursor:pointer;
+}
+.modal-content{
+  position:relative; /* thêm dòng này */
+}
+
+.close-x{   
+ position:absolute;
+  top:10px;
+  right:15px;
+  font-size:35px;   /* bự */
+  font-weight:bold;
+  cursor:pointer;
+  color:#333;
+}
+.close-x:hover{
+  color:red;        
+}
+.slides video{
+  width:100%;
+  height:100%;
+  flex-shrink:0;
+  object-fit:cover;
+}
+.slides iframe {
+  width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: none;
+}
+</style>
+<meta charset="UTF-8">
+<title>Lời giới thiệu</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+<ul id="menu">
+<li><a href="index.html">Trang chủ</a></li>
+<li><a href="gioithieu.html">Lời giới thiệu</a></li>
+<li><a href="monan.html">Món ăn đặc sản</a></li>
+<li><a href="diadiem.html">Địa điểm du lịch</a></li>
+<li><a href="thanhvien.html">Thành viên</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<div class="card-container">
+  <!-- 5 KHUNG -->
+  <div class="card" onclick="openModal(0)">
+    <img src="assets/images/Badong.jpg">
+    <h4>Ba Động</h4>
+    <div class="red-bar"></div>
+  </div>
+
+  <div class="card" onclick="openModal(1)">
+    <img src="assets/images/Aobaom.png">
+    <h4>Ao Bà Om </h4>
+    <div class="red-bar"></div>
+  </div>
+
+  <div class="card" onclick="openModal(2)">
+    <img src="assets/images/Culaolongtri.jpg">
+    <h4>Cù Lao Long Trị </h4>
+    <div class="red-bar"></div>
+  </div>
+
+  <div class="card" onclick="openModal(3)">
+    <img src="assets/images/Thienvientruclam.jpg">
+    <h4>Thiền Viện Trúc Lâm</h4>
+    <div class="red-bar"></div>
+  </div>
+
+  <div class="card" onclick="openModal(4)">
+    <img src="assets/images/Denthobacho.jpg">
+    <h4>Khu di tích đền thờ Bác Hồ </h4>
+    <div class="red-bar"></div>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-x" onclick="closeModal()">×</span>
+    
+    <!-- SLIDER -->
+    <div class="slider">
+      <button class="prev" onclick="prevSlide()">❮</button>
+      <div class="slides">
+        <img src="https://picsum.photos/500/350?10">
+        <img src="https://picsum.photos/500/350?11">
+        <img src="https://picsum.photos/500/350?12">
+      </div>
+      <button class="next" onclick="nextSlide()">❯</button>
+    </div>
+
+    <!-- NỘI DUNG -->
+    <div class="content">
+      <h2>Tiêu đề nội dung</h2>
+      <p>Đây là phần mô tả chi tiết khi bạn bấm vào khung. 
+      Slider bên trái có thể chuyển qua lại 3 ảnh. yo lo</p>
+    </div>
+
+  </div>
+</div>
+
+</main>
+<script src="assets/js/diadiem.js"></script>
+<script src="assets/js/nav-indicator.js"></script>
+</body>
+</html>

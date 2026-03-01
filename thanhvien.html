@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <style>
+body {
+  margin: 0;
+  min-height: 100vh;  /* thêm dòng này */
+    background: url("assets/images/backgroundchothanhvien.jpg") no-repeat center center fixed !important;
+    background-size: cover !important;
+}
+
+/* ===== SLIDER ===== */
+.slider {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  overflow: hidden;
+  background: transparent; /* đã sửa để không che background */
+}
+
+/* ===== INNER ===== */
+.slider__inner {
+  display: flex;
+  width: 1000%;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+/* ===== MỖI SLIDE ===== */
+.slider__contents {
+  width: 10%;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  padding: 40px;
+}
+
+/* ===== KHUNG ẢNH ===== */
+.slide-image {
+  width: 320px;
+  height: 320px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease;
+}
+
+.slide-image:hover {
+  transform: scale(1.05);
+}
+
+.slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== KHUNG NỘI DUNG ===== */
+.slide-content {
+  width: 420px;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease;
+}
+
+.slide-content:hover {
+  transform: translateY(-5px);
+}
+
+.slide-content h2 {
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.slide-content p {
+  color: #555;
+}
+
+/* ===== RADIO ẨN ===== */
+.slider input {
+  display: none;
+}
+
+/* ===== DOTS ===== */
+.nav-dots {
+  position: absolute;
+  bottom: 30px;
+  width: 100%;
+  text-align: center;
+}
+
+.nav-dots label {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 0 8px;
+  border-radius: 50%;
+  background: #bbb;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-dots label:hover {
+  transform: scale(1.3);
+}
+
+/* ===== SLIDE DI CHUYỂN ===== */
+#slide1:checked ~ .slider__inner { transform: translateX(0%); }
+#slide2:checked ~ .slider__inner { transform: translateX(-10%); }
+#slide3:checked ~ .slider__inner { transform: translateX(-20%); }
+#slide4:checked ~ .slider__inner { transform: translateX(-30%); }
+#slide5:checked ~ .slider__inner { transform: translateX(-40%); }
+#slide6:checked ~ .slider__inner { transform: translateX(-50%); }
+#slide7:checked ~ .slider__inner { transform: translateX(-60%); }
+#slide8:checked ~ .slider__inner { transform: translateX(-70%); }
+#slide9:checked ~ .slider__inner { transform: translateX(-80%); }
+#slide10:checked ~ .slider__inner { transform: translateX(-90%); }
+
+/* ===== DOT ACTIVE ===== */
+#slide1:checked ~ .nav-dots label[for="slide1"],
+#slide2:checked ~ .nav-dots label[for="slide2"],
+#slide3:checked ~ .nav-dots label[for="slide3"],
+#slide4:checked ~ .nav-dots label[for="slide4"],
+#slide5:checked ~ .nav-dots label[for="slide5"],
+#slide6:checked ~ .nav-dots label[for="slide6"],
+#slide7:checked ~ .nav-dots label[for="slide7"],
+#slide8:checked ~ .nav-dots label[for="slide8"],
+#slide9:checked ~ .nav-dots label[for="slide9"],
+#slide10:checked ~ .nav-dots label[for="slide10"] {
+  background: linear-gradient(45deg, #ff512f, #dd2476);
+  transform: scale(1.6);
+  box-shadow: 0 0 12px rgba(221,36,118,0.7);
+  animation: pulse 1.5s infinite;
+}
+
+/* ===== HIỆU ỨNG PHÁT SÁNG ===== */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(221,36,118,0.6); }
+  70% { box-shadow: 0 0 0 15px rgba(221,36,118,0); }
+  100% { box-shadow: 0 0 0 0 rgba(221,36,118,0); }
+}
+</style>
+<meta charset="UTF-8">
+<title>Thành viên</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+<ul id="menu">
+<li><a href="index.html">Trang chủ</a></li>
+<li><a href="gioithieu.html">Lời giới thiệu</a></li>
+<li><a href="monan.html">Món ăn đặc sản</a></li>
+<li><a href="diadiem.html">Địa điểm du lịch</a></li>
+<li><a href="thanhvien.html">Thành viên</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<div class="slider">
+
+  <!-- 10 radio -->
+  <input type="radio" name="slider" id="slide1" checked>
+  <input type="radio" name="slider" id="slide2">
+  <input type="radio" name="slider" id="slide3">
+  <input type="radio" name="slider" id="slide4">
+  <input type="radio" name="slider" id="slide5">
+  <input type="radio" name="slider" id="slide6">
+  <input type="radio" name="slider" id="slide7">
+  <input type="radio" name="slider" id="slide8">
+  <input type="radio" name="slider" id="slide9">
+  <input type="radio" name="slider" id="slide10">
+
+  <div class="slider__inner">
+
+    <!-- Lặp 10 lần -->
+    <!-- Slide 1 -->
+    <div class="slider__contents">
+      <div class="slide-image">
+        <img src="assets/images/man.png">
+      </div>
+      <div class="slide-content">
+        <h2>Trần Tấn Mẫn</h2>
+        <p style="font-weight: bold;">Phụ trách soạn nội dung cho Cù Lao Long Trị</p> <br>
+        <p><span style="font-weight: bold;">Giới thiệu về bản thân:</span>Có sức khỏe thể chất, siêng tập thể thao, học dở</p>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slider__contents">
+      <div class="slide-image">
+        <img src="assets/images/ly.png">
+      </div>
+      <div class="slide-content">
+        <h2>Đoàn Thị Quế Ly</h2>
+        <p style="font-weight: bold;">Phụ trách thiết kế giao diện trang web, tổng hợp thông tin</p> <br>
+        <p><span style="font-weight: bold;">Giới thiệu về bản thân:</span>thẳng thắn, có chính kiến, thích nghe nhạc, ăn uống khoa học, lành mạnh</p>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slider__contents">
+      <div class="slide-image">
+        <img src="assets/images/mi.png">
+      </div>
+      <div class="slide-content">
+        <h2>Châu Thị Hồng My</h2>
+        <p style="font-weight: bold;">Phụ trách soạn nội dung về Bún nước lèo Trà Vinh </p> <br>
+        <p><span style="font-weight: bold;">Giới thiệu về bản thân:</span>Đam mê vẽ , ước mơ tương lai giàu nhất cái vũ trụ</p>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slider__contents">
+      <div class="slide-image">
+        <img src="assets/images/phuc.png">
+      </div>
+      <div class="slide-content">
+        <h2>Kiều Phan Gia Phúc</h2>
+        <p style="font-weight: bold;">Phụ trách soạn nội dung về Bánh canh Bến Có </p> <br>
+        <p><span style="font-weight: bold;">Giới thiệu về bản thân:</span>Có năng khiếu thể thao , trùm môn lý</p>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slider__contents">
+      <div class="slide-image">
+        <img src="assets/images/do.png">
+      </div>
+      <div class="slide-content">
+        <h2>Lâm Quốc Đô </h2>
+        <p style="font-weight: bold;">Phụ trách soạn nội dung về Biển Ba Động</p> <br>
+        <p><span style="font-weight: bold;">Giới thiệu về bản thân:</span>Đệ Ronaldo , trùm thực hành </p>
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slider__contents">
+      <div class="slide-image">
+        <img src="assets/images/tran.png">
+      </div>
+      <div class="slide-content">
+        <h2>Nguyễn Thị Huyền Trân</h2>
+        <p style="font-weight: bold;">Phụ trách soạn nội dung về bún suống</p> <br>
+        <p><span style="font-weight: bold;">Giới thiệu về bản thân:</span>Mình là người thân thiện, hòa đồng, thích học hỏi những điều mới mẻ</p>
+      </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slider__contents">
+      <div class="slide-image">
+        <img src="assets/images/han.png">
+      </div>
+      <div class="slide-content">
+        <h2>Trần Thị Ngọc Hân</h2>
+        <p style="font-weight: bold;">Phụ trách soạn nội dung về Xíu mại chén Châu Thành</p> <br>
+        <p><span style="font-weight: bold;">Giới thiệu về bản thân:</span>: Vui vẻ, khá hòa đồng, cởi mở, biết lắng nghe và chia sẻ. Dù đôi lúc còn trầm lặng nhưng luôn cố gắng trở nên tự tin và hoàn thiện hơn </p>
+      </div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slider__contents">
+      <div class="slide-image">
+        <img src="assets/images/thanh.png">
+      </div>
+      <div class="slide-content">
+        <h2>Trương Đỗ Hoàng Thiên Thanh </h2>
+        <p style="font-weight: bold;">Phụ trách soạn nội dung về Khu di tích đền thờ Bác Hồ và code web </p> <br>
+        <p><span style="font-weight: bold;">Giới thiệu về bản thân:</span>Tăng động,Có sự cầu tiến , Muốn trở thành một người có ích cho xã hội</p>
+      </div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slider__contents">
+      <div class="slide-image">
+        <img src="assets/images/tai.png">
+      </div>
+      <div class="slide-content">
+        <h2>Trần Hữu Tài</h2>
+        <p style="font-weight: bold;">Phụ trách soạn nội dung về Bánh tét Trà Cuôn </p> <br>
+        <p><span style="font-weight: bold;">Giới thiệu về bản thân:</span>Tôi là Tài, Tôi bị nghiện game pubg vua chối từ , kẻ chỉ ra sự khác biệt giữa các miền</p>
+      </div>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="slider__contents">
+      <div class="slide-image">
+        <img src="assets/images/le.png">
+      </div>
+      <div class="slide-content">
+        <h2>Bùi Vĩnh Lễ</h2>
+        <p style="font-weight: bold;">Phụ trách soạn nội dung về Thiền Viện Trúc Lâm</p> <br>
+        <p><span style="font-weight: bold;">Giới thiệu về bản thân:</span>: hoà đồng, thân thiện, trung thực và tôi sống ký sinh bạn Tài và bạn Thanh</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 10 dots -->
+  <div class="nav-dots">
+    <label for="slide1"></label>
+    <label for="slide2"></label>
+    <label for="slide3"></label>
+    <label for="slide4"></label>
+    <label for="slide5"></label>
+    <label for="slide6"></label>
+    <label for="slide7"></label>
+    <label for="slide8"></label>
+    <label for="slide9"></label>
+    <label for="slide10"></label>
+  </div>
+
+</div>
+</main>
+
+<script src="assets/js/nav-indicator.js"></script>
+</body>
+</html>
