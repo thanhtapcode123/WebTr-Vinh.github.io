@@ -26,8 +26,8 @@ const imageData = [
 
   // 2
   [
-    { type: "image", src: "assets/images/culaolongtri1.jpg" },
-    { type: "image", src: "assets/images/culaolongtri2.jpg" },
+    { type: "image", src: "assets/images/Culaolongtri1.jpg" },
+    { type: "image", src: "assets/images/Culaolongtri2.jpg" },
     { type: "youtube", src: "https://www.youtube.com/watch?v=WotfJC7wkGY" }, // 👈 video thay ảnh    
   ],
 
