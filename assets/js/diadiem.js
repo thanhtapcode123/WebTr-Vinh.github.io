@@ -24,21 +24,21 @@ const imageData = [
     { type: "youtube", src: "https://www.youtube.com/watch?v=HmDEUBO3y1Q" }, // 👈 video thay ảnh
   ],
 
-  // 2
+  // 2 CU lao long tri
   [
-    { type: "image", src: "assets/images/Culaolongtri1.jpg" },
-    { type: "image", src: "assets/images/Culaolongtri2.jpg" },
+    { type: "image", src: "assets/images/culaolongtri1.jpg" },
+    { type: "image", src: "assets/images/culaolongtri2.jpg" },
     { type: "youtube", src: "https://www.youtube.com/watch?v=WotfJC7wkGY" }, // 👈 video thay ảnh    
   ],
 
-  // 3
+  // 3 Thien vien truc lam tra vinh
   [
     { type: "image", src: "assets/images/thienvientruclamtravinh1.jpg" },
     { type: "image", src: "assets/images/thienvientruclamtravinh2.jpg" },
     { type: "youtube", src: "https://www.youtube.com/watch?v=Ez7m5CWLd10" }, // 👈 video thay ảnh    
   ],
 
-  // 4
+  // 4 Den tho bac ho
   [
     { type: "image", src: "assets/images/denthobac1.jpg" },
     { type: "image", src: "assets/images/denthobac2.jpg" },
